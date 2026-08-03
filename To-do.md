@@ -1,0 +1,4 @@
+- [ ] Notice to vacate
+	- [ ] Get Bri to sign
+	- [ ] Send to Oliver
+- [ ] Call ATO - why did I only get 4.8k transferred? What do I do about the rest of the money?
