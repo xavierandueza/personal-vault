@@ -1,1 +1,4 @@
 - [ ] Call ATO - why did I only get 4.8k transferred? What do I do about the rest of the money?
+- [ ] add to go to this next week to calendar:
+	- [ ] https://www.linkedin.com/company/hourglass-ai-aus/posts/?feedView=all
+	- [ ] Get lucas dahan, lukas weseman down too
