@@ -44,4 +44,8 @@ Effects are:
 
 ## To execute
 
-In order to execute an effect, in TS you must use the Effect Runtime 
+In order to execute an effect, in TS you must use the Effect Runtime System. That interprets the Effect into an interaction with external state.
+
+Apparently this happens "at a single entry point in (the) application", ie on initialization/compilation in main function for example.
+
+## Type Parameters
