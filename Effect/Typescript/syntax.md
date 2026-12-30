@@ -14,4 +14,8 @@ There are 3x things that are needed for an Effect:
 Effect<number, Error, never>
 ```
 
-### Why dependencies and not 
+### Why dependencies and not just input args?
+
+> ...tracking context allows you to provide additional information to your functions without having to pass in everything as an argument. For example, you can swap out implementations of live external services with mocks during your tests without changing any core business logic.
+
+So it's probably best for things that are considered outside of the domain/boundary of the application. Databases, 3rd party services etc.
