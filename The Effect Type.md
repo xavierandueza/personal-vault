@@ -49,3 +49,39 @@ In order to execute an effect, in TS you must use the Effect Runtime System. Tha
 Apparently this happens "at a single entry point in (the) application", ie on initialization/compilation in main function for example.
 
 ## Type Parameters
+
+As we've seen before, the effect types have:
+
+
+| Parameter    | Description                                                                                                                                                               |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Success      | Types of values that an effect can output.<br><br>- `void`: Produces no useful information/doesn't return anything<br>- `never`: Runs until failure/forever               |
+| Error        | The expected errors that can occur when executing an effect.<br><br>- `never`: When it can never actually error                                                           |
+| Requirements | Contextual data required by the function. <br><br>It's stored in a collection called `Context`.<br><br>- `never`: no external requirements, `Context` collection is emtpy |
+
+## Extracting inferred types
+
+You can use the following utility types:
+
+```ts
+import { Effect, Context } from "effect"
+
+class SomeContext extends Context.Service<SomeContext, {}>()("SomeContext") {}
+
+// Assume we have an effect that succeeds with a number,
+// fails with an Error, and requires SomeContext
+declare const program: Effect.Effect<number, Error, SomeContext>
+
+// Extract the success type, which is number
+type A = Effect.Success<typeof program>
+
+// Extract the error type, which is Error
+type E = Effect.Error<typeof program>
+
+// Extract the context type, which is SomeContext
+type R = Effect.Services<typeof program>
+
+SomeContext.key // => "SomeContext"
+```
+
+That's straight from the docs - main thing to note is that for context you get the `Services`, which is an interesting way to phrase/rephrase this. The services is probably narrower w
