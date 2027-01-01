@@ -84,4 +84,5 @@ type R = Effect.Services<typeof program>
 SomeContext.key // => "SomeContext"
 ```
 
-That's straight from the docs - main thing to note is that for context you get the `Services`, which is an interesting way to phrase/rephrase this. The services is probably narrower w
+That's straight from the docs - main thing to note is that for context you get the `Services`, which is an interesting way to phrase/rephrase this. The services is probably narrower than what they like, but shows that commonly a service would be something you'd expect to find here.
+
